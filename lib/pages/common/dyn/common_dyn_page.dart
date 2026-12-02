@@ -248,7 +248,6 @@ mixin CommonDynPageMixin<T extends StatefulWidget>
       onReply: controller.onReply,
       onDelete: (item, subIndex) => controller.onRemove(index, item, subIndex),
       upMid: controller.upMid,
-      onViewImage: hideFab,
       onCheckReply: controller.onCheckReply,
       onToggleTop: (item) => controller.onToggleTop(
         item,
@@ -309,7 +308,6 @@ mixin CommonDynPageMixin<T extends StatefulWidget>
     if (!isPortrait) {
       final scaffoldState = MiniScaffold.maybeOf(context);
       if (scaffoldState != null) {
-        hideFab();
         scaffoldState.showBottomSheet(
           constraints: const BoxConstraints(),
           (context) => replyReplyPage(showBackBtn: false),

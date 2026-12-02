@@ -69,74 +69,72 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    return fabAnimWrapper(
-      child: refreshIndicator(
-        onRefresh: controller.onRefresh,
-        isClampingScrollPhysics: widget.isNested,
-        child: ScaffoldLayout(
-          body: CustomScrollView(
-            controller: widget.isNested ? null : controller.scrollController,
-            physics: const AlwaysScrollableScrollPhysics(),
-            key: const PageStorageKey(_VideoReplyPanelState),
-            slivers: [
-              SliverFloatingHeaderWidget(
-                backgroundColor: colorScheme.surface,
-                child: Padding(
-                  padding: const .fromLTRB(12, 2.5, 6, 2.5),
-                  child: Obx(() {
-                    final sortType = controller.sortType.value;
-                    return Row(
-                      mainAxisAlignment: .spaceBetween,
-                      children: [
-                        Text(
-                          sortType.desc,
-                          style: const TextStyle(fontSize: 13),
+    return refreshIndicator(
+      onRefresh: controller.onRefresh,
+      isClampingScrollPhysics: widget.isNested,
+      child: ScaffoldLayout(
+        body: CustomScrollView(
+          controller: widget.isNested ? null : controller.scrollController,
+          physics: const AlwaysScrollableScrollPhysics(),
+          key: const PageStorageKey(_VideoReplyPanelState),
+          slivers: [
+            SliverFloatingHeaderWidget(
+              backgroundColor: colorScheme.surface,
+              child: Padding(
+                padding: const .fromLTRB(12, 2.5, 6, 2.5),
+                child: Obx(() {
+                  final sortType = controller.sortType.value;
+                  return Row(
+                    mainAxisAlignment: .spaceBetween,
+                    children: [
+                      Text(
+                        sortType.desc,
+                        style: const TextStyle(fontSize: 13),
+                      ),
+                      TextButton.icon(
+                        style: Style.buttonStyle,
+                        onPressed: controller.queryBySort,
+                        icon: Icon(
+                          Icons.sort,
+                          size: 16,
+                          color: colorScheme.secondary,
                         ),
-                        TextButton.icon(
-                          style: Style.buttonStyle,
-                          onPressed: controller.queryBySort,
-                          icon: Icon(
-                            Icons.sort,
-                            size: 16,
+                        label: Text(
+                          sortType.descShort,
+                          style: TextStyle(
+                            fontSize: 13,
                             color: colorScheme.secondary,
                           ),
-                          label: Text(
-                            sortType.descShort,
-                            style: TextStyle(
-                              fontSize: 13,
-                              color: colorScheme.secondary,
-                            ),
-                          ),
                         ),
-                      ],
-                    );
-                  }),
-                ),
-              ),
-              Obx(() => _buildBody(controller.loadingState.value)),
-            ],
-          ),
-          fab: SlideTransition(
-            position: fabAnimation,
-            child: Padding(
-              padding: .only(
-                right: kFloatingActionButtonMargin,
-                bottom: kFloatingActionButtonMargin + padding.bottom,
-              ),
-              child: FloatingActionButton(
-                heroTag: null,
-                onPressed: () {
-                  feedBack();
-                  controller.onReply(
-                    null,
-                    oid: controller.videoCtr.aid,
-                    replyType: controller.replyType,
-                    mentionItem: controller.mentionItem,
+                      ),
+                    ],
                   );
-                },
-                tooltip: '发表评论',
-                child: const Icon(Icons.reply),
+                }),
               ),
+            ),
+            Obx(() => _buildBody(controller.loadingState.value)),
+          ],
+        ),
+        fab: SlideTransition(
+          position: fabAnimation,
+          child: Padding(
+            padding: .only(
+              right: kFloatingActionButtonMargin,
+              bottom: kFloatingActionButtonMargin + padding.bottom,
+            ),
+            child: FloatingActionButton(
+              heroTag: null,
+              onPressed: () {
+                feedBack();
+                controller.onReply(
+                  null,
+                  oid: controller.videoCtr.aid,
+                  replyType: controller.replyType,
+                  mentionItem: controller.mentionItem,
+                );
+              },
+              tooltip: '发表评论',
+              child: const Icon(Icons.reply),
             ),
           ),
         ),

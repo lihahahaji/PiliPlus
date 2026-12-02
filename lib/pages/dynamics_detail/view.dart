@@ -483,7 +483,7 @@ class _DynamicDetailPageState extends CommonDynPageMultiState<DynamicDetailPage>
     } else {
       child = _buildHorizontal(padding);
     }
-    return fabAnimWrapper(child: child);
+    return child;
   }
 
   Widget _buildBottom() {
